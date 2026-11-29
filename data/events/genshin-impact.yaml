@@ -778,3 +778,11 @@
   end_date: '2026-12-06'
   color: '#cce0f0'
   source_url: https://www.miyoushe.com/ys/article/79766514
+- id: gi-常规-2026-11-游赏耀星漫兴
+  game: genshin-impact
+  title: 「游赏耀星·漫兴」
+  type: 常规活动
+  start_date: '2026-11-30'
+  end_date: '2026-12-13'
+  color: '#b9bdf2'
+  source_url: https://www.miyoushe.com/ys/article/79836279
