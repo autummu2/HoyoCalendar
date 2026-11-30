@@ -565,3 +565,19 @@
   end_date: '2026-11-20'
   color: '#cdede6'
   calibrated: B站前瞻公告
+- id: zzz-常规-2026-12-点映返礼
+  game: zenless-zone-zero
+  title: 「点映返礼」
+  type: 常规活动
+  start_date: '2026-12-02'
+  end_date: '2027-01-12'
+  color: '#e3d6c9'
+  source_url: https://www.miyoushe.com/zzz/article/79857567
+- id: zzz-卡池-2026-12-调频活动挽昼知更
+  game: zenless-zone-zero
+  title: 调频活动-挽昼/知更鸟
+  type: 卡池
+  start_date: '2026-12-02'
+  end_date: '2027-01-12'
+  color: '#bdc6ee'
+  source_url: https://www.miyoushe.com/zzz/article/79855979
