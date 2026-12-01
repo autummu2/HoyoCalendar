@@ -581,3 +581,11 @@
   end_date: '2027-01-12'
   color: '#bdc6ee'
   source_url: https://www.miyoushe.com/zzz/article/79855979
+- id: zzz-版本-2026-12-戏梦不知归处
+  game: zenless-zone-zero
+  title: 「戏梦不知归处」
+  type: 版本大活动
+  start_date: '2026-12-02'
+  end_date: '2027-01-11'
+  color: '#f2d6ba'
+  source_url: https://www.miyoushe.com/zzz/article/79862093
