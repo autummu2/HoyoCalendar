@@ -33,7 +33,7 @@ export function GameFilter({ state, onChange }: GameFilterProps) {
   const hasAny = Object.keys(state).length > 0
 
   return (
-    <div className="flex items-center gap-1.5 max-md:flex-wrap">
+    <div className="flex flex-wrap items-center gap-1.5">
       <span className="shrink-0 whitespace-nowrap text-xs font-medium mr-1" style={{ color: 'var(--text-secondary)' }}>
         游戏
       </span>
