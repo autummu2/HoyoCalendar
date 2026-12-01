@@ -3,8 +3,6 @@ import { WEEKDAY_LABELS } from '../../lib/constants'
 type ViewMode = 'month' | 'week' | 'day'
 
 interface HeaderProps {
-  theme: 'light' | 'dark'
-  onToggleTheme: () => void
   onOpenSettings: () => void
   viewMode: ViewMode
   onChangeView: (mode: ViewMode) => void
@@ -21,8 +19,6 @@ const VIEW_OPTIONS: { mode: ViewMode; label: string }[] = [
 ]
 
 export function Header({
-  theme,
-  onToggleTheme,
   onOpenSettings,
   viewMode,
   onChangeView,
@@ -94,21 +90,30 @@ export function Header({
         </button>
       </div>
 
-      {/* Right: Settings & Theme Toggle */}
-      <div className="flex shrink-0 items-center gap-1">
+      {/* Right: Settings（主题切换已移入设置面板） */}
+      <div className="flex shrink-0 items-center">
         <button
           onClick={onOpenSettings}
-          className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-lg max-md:flex max-md:min-h-11 max-md:min-w-11 max-md:items-center max-md:justify-center"
           aria-label="设置"
+          className="flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 transition-colors hover:bg-gray-100 dark:hover:bg-gray-800 max-md:min-h-11 max-md:min-w-11 max-md:justify-center"
+          style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}
         >
-          ⚙️
-        </button>
-        <button
-          onClick={onToggleTheme}
-          className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-lg max-md:flex max-md:min-h-11 max-md:min-w-11 max-md:items-center max-md:justify-center"
-          aria-label="切换主题"
-        >
-          {theme === 'light' ? '🌙' : '☀️'}
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+            <circle cx="9" cy="6" r="2.2" fill="var(--bg-primary)" />
+            <circle cx="15" cy="12" r="2.2" fill="var(--bg-primary)" />
+            <circle cx="9" cy="18" r="2.2" fill="var(--bg-primary)" />
+          </svg>
+          <span className="text-sm max-md:hidden">设置</span>
         </button>
       </div>
     </header>

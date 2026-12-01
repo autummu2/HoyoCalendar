@@ -13,7 +13,9 @@ import { EventDetail } from './components/event/EventDetail'
 import { GameFilter } from './components/filter/GameFilter'
 import { TypeFilter } from './components/filter/TypeFilter'
 import { CompletionFilter } from './components/filter/CompletionFilter'
+import { AdvancedFilterBar } from './components/filter/AdvancedFilterBar'
 import { SettingsPanel } from './components/settings/SettingsPanel'
+import { matchesAdvancedFilter, type AdvancedRule } from './lib/advanced-filter'
 
 type ViewMode = 'month' | 'week' | 'day'
 
@@ -53,6 +55,10 @@ export default function App() {
   const [endingSoonSetting, setEndingSoonSetting] = usePersistedState<number>('hoyo-calendar-ending-soon-days', 0)
   const endingSoonDays = Math.min(7, Math.max(0, Math.floor(endingSoonSetting)))
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [settingsFocus, setSettingsFocus] = useState<'advanced' | undefined>(undefined)
+  // 高级筛选：启用后替代游戏/类型筛选，完成状态筛选仍然生效
+  const [advancedEnabled, setAdvancedEnabled] = usePersistedState<boolean>('hoyo-calendar-advanced-filter', false)
+  const [advancedRules, setAdvancedRules] = usePersistedState<AdvancedRule[]>('hoyo-calendar-advanced-rules', [])
   // 手机端筛选栏默认收起，避免占掉半个屏幕；桌面端始终展开（由 md: 样式还原）
   const [filtersOpen, setFiltersOpen] = useState(false)
   const activeFilterCount =
@@ -93,13 +99,18 @@ export default function App() {
     const typeExcludes = Object.entries(typeFilter).filter(([, v]) => v === 'exclude').map(([k]) => k)
 
     return events.filter((e) => {
-      // 游戏三态筛选
-      if (gameIncludes.length > 0 && !gameIncludes.includes(e.game)) return false
-      if (gameExcludes.includes(e.game)) return false
-      // 类型三态筛选
-      if (typeIncludes.length > 0 && !typeIncludes.includes(e.type)) return false
-      if (typeExcludes.includes(e.type)) return false
-      // 完成状态
+      if (advancedEnabled) {
+        // 高级筛选替代游戏/类型筛选，多条规则取并集
+        if (!matchesAdvancedFilter(e, advancedRules)) return false
+      } else {
+        // 游戏三态筛选
+        if (gameIncludes.length > 0 && !gameIncludes.includes(e.game)) return false
+        if (gameExcludes.includes(e.game)) return false
+        // 类型三态筛选
+        if (typeIncludes.length > 0 && !typeIncludes.includes(e.type)) return false
+        if (typeExcludes.includes(e.type)) return false
+      }
+      // 完成状态：两种模式下都生效
       if (completionActive) {
         const done = isCompleted(e.id)
         if (completionFilter[0] === 'complete' && !done) return false
@@ -107,7 +118,7 @@ export default function App() {
       }
       return true
     })
-  }, [events, gameFilter, typeFilter, completionFilter, isCompleted])
+  }, [events, gameFilter, typeFilter, completionFilter, isCompleted, advancedEnabled, advancedRules])
 
   // ===== 即将结束的活动 id（只影响月/周视图的色条右端） =====
   const endingSoonEventIds = useMemo(() => {
@@ -249,9 +260,10 @@ export default function App() {
   return (
     <div className="flex flex-col h-dvh" style={{ backgroundColor: 'var(--bg-primary)' }}>
       <Header
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        onOpenSettings={() => setSettingsOpen(true)}
+        onOpenSettings={() => {
+          setSettingsFocus(undefined)
+          setSettingsOpen(true)
+        }}
         viewMode={viewMode}
         onChangeView={handleChangeView}
         navLabel={navLabel}
@@ -260,34 +272,46 @@ export default function App() {
         onToday={goToday}
       />
 
-      {/* ===== 筛选栏 ===== */}
-      <div
-        className="border-b"
-        style={{ borderColor: 'var(--border-color)', backgroundColor: 'var(--bg-surface)' }}
-      >
-        <button
-          type="button"
-          onClick={() => setFiltersOpen((v) => !v)}
-          aria-expanded={filtersOpen}
-          aria-controls="filter-panel"
-          className="flex w-full items-center justify-between px-3 py-2 text-sm font-medium md:hidden"
-          style={{ color: 'var(--text-secondary)' }}
-        >
-          <span>筛选{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}</span>
-          <span aria-hidden="true">{filtersOpen ? '▲' : '▼'}</span>
-        </button>
-
+      {/* ===== 筛选栏（高级筛选开启时由摘要条替代） ===== */}
+      {advancedEnabled ? (
+        <AdvancedFilterBar
+          rules={advancedRules}
+          completionSelected={completionFilter}
+          onChangeCompletion={setCompletionFilter}
+          onEdit={() => {
+            setSettingsFocus('advanced')
+            setSettingsOpen(true)
+          }}
+        />
+      ) : (
         <div
-          id="filter-panel"
-          className={`flex flex-col gap-2 px-3 pb-2 max-md:max-h-[45dvh] max-md:overflow-y-auto max-md:overscroll-contain md:flex-row md:flex-wrap md:items-center md:gap-4 md:px-6 md:py-2 ${
-            filtersOpen ? '' : 'max-md:hidden'
-          }`}
+          className="border-b"
+          style={{ borderColor: 'var(--border-color)', backgroundColor: 'var(--bg-surface)' }}
         >
-          <GameFilter state={gameFilter} onChange={setGameFilter} />
-          <TypeFilter availableTypes={availableTypes} state={typeFilter} onChange={setTypeFilter} />
-          <CompletionFilter selected={completionFilter} onChange={setCompletionFilter} />
+          <button
+            type="button"
+            onClick={() => setFiltersOpen((v) => !v)}
+            aria-expanded={filtersOpen}
+            aria-controls="filter-panel"
+            className="flex w-full items-center justify-between px-3 py-2 text-sm font-medium md:hidden"
+            style={{ color: 'var(--text-secondary)' }}
+          >
+            <span>筛选{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}</span>
+            <span aria-hidden="true">{filtersOpen ? '▲' : '▼'}</span>
+          </button>
+
+          <div
+            id="filter-panel"
+            className={`flex flex-col gap-2 px-3 pb-2 max-md:max-h-[45dvh] max-md:overflow-y-auto max-md:overscroll-contain md:flex-row md:flex-wrap md:items-center md:gap-4 md:px-6 md:py-2 ${
+              filtersOpen ? '' : 'max-md:hidden'
+            }`}
+          >
+            <GameFilter state={gameFilter} onChange={setGameFilter} />
+            <TypeFilter availableTypes={availableTypes} state={typeFilter} onChange={setTypeFilter} />
+            <CompletionFilter selected={completionFilter} onChange={setCompletionFilter} />
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="flex flex-1 min-h-0 overflow-hidden">
         {/* 主内容区 */}
@@ -342,9 +366,20 @@ export default function App() {
 
       {settingsOpen && (
         <SettingsPanel
+          theme={theme}
+          onToggleTheme={toggleTheme}
           endingSoonDays={endingSoonDays}
           onChangeEndingSoonDays={setEndingSoonSetting}
-          onClose={() => setSettingsOpen(false)}
+          advancedEnabled={advancedEnabled}
+          onChangeAdvancedEnabled={setAdvancedEnabled}
+          advancedRules={advancedRules}
+          onChangeAdvancedRules={setAdvancedRules}
+          availableTypes={availableTypes}
+          focusSection={settingsFocus}
+          onClose={() => {
+            setSettingsOpen(false)
+            setSettingsFocus(undefined)
+          }}
         />
       )}
     </div>

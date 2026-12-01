@@ -29,13 +29,13 @@ export function TypeFilter({ availableTypes, state, onChange }: TypeFilterProps)
 
   return (
     <div className="flex items-center gap-1.5 flex-wrap">
-      <span className="text-xs font-medium mr-1" style={{ color: 'var(--text-secondary)' }}>
+      <span className="shrink-0 whitespace-nowrap text-xs font-medium mr-1" style={{ color: 'var(--text-secondary)' }}>
         类型
       </span>
 
       <button
         onClick={clearAll}
-        className={`text-xs px-2.5 py-1 rounded-full border transition-colors max-md:min-h-9 ${
+        className={`shrink-0 whitespace-nowrap text-xs px-2.5 py-1 rounded-full border transition-colors max-md:min-h-9 ${
           !hasAny
             ? 'bg-gray-800 text-white border-gray-800 dark:bg-white dark:text-gray-800 dark:border-white'
             : 'border-gray-300 text-gray-500 hover:border-gray-400'
@@ -54,7 +54,7 @@ export function TypeFilter({ availableTypes, state, onChange }: TypeFilterProps)
           <button
             key={type}
             onClick={() => toggle(type)}
-            className="text-xs px-2 py-1 rounded-full border transition-colors max-md:min-h-9"
+            className="shrink-0 whitespace-nowrap text-xs px-2 py-1 rounded-full border transition-colors max-md:min-h-9"
             style={{
               borderColor: isInclude ? '#6366F1' : isExclude ? '#EF4444' : 'var(--border-color)',
               backgroundColor: isInclude ? '#6366F1' : isExclude ? '#FEE2E2' : 'transparent',

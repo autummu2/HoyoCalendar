@@ -23,8 +23,8 @@ export function CompletionFilter({ selected, onChange }: CompletionFilterProps) 
   }
 
   return (
-    <div className="flex items-center gap-1.5">
-      <span className="text-xs font-medium mr-1" style={{ color: 'var(--text-secondary)' }}>
+    <div className="flex shrink-0 items-center gap-1.5">
+      <span className="shrink-0 whitespace-nowrap text-xs font-medium mr-1" style={{ color: 'var(--text-secondary)' }}>
         状态
       </span>
       {OPTIONS.map(({ key, label }) => {
@@ -33,7 +33,7 @@ export function CompletionFilter({ selected, onChange }: CompletionFilterProps) 
           <button
             key={key}
             onClick={() => toggle(key)}
-            className="text-xs px-2.5 py-1 rounded-full border transition-colors max-md:min-h-9"
+            className="shrink-0 whitespace-nowrap text-xs px-2.5 py-1 rounded-full border transition-colors max-md:min-h-9"
             style={{
               borderColor: active ? '#6366F1' : 'var(--border-color)',
               backgroundColor: active ? '#6366F1' : 'transparent',
