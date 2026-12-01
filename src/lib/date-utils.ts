@@ -45,6 +45,32 @@ export function isDateInRange(date: string, start: string, end: string): boolean
 }
 
 /**
+ * 距离 endDate 还有几天（0 = 今天，负数 = 已结束）。
+ */
+export function daysUntil(endDate: string, today: string): number {
+  return Math.round(
+    (parseDate(endDate).getTime() - parseDate(today).getTime()) / 86_400_000,
+  )
+}
+
+/**
+ * 活动是否在未来 days 个自然日内结束（含今天，共 days 天）。
+ * days <= 0 表示关闭；N=1 只命中今天结束的活动。
+ */
+export function isEndingSoon(endDate: string, today: string, days: number): boolean {
+  if (days <= 0) return false
+  const diff = daysUntil(endDate, today)
+  return diff >= 0 && diff < days
+}
+
+/** 剩余天数的界面文案：正数「还剩 N 天」，0「今天结束」，负数「已结束」。 */
+export function formatDaysLeft(days: number): string {
+  if (days > 0) return `还剩 ${days} 天`
+  if (days === 0) return '今天结束'
+  return '已结束'
+}
+
+/**
  * 获取今天的 YYYY-MM-DD 字符串
  */
 export function getToday(): string {

@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import type { GameEvent, EventTypeId } from '../../types/events'
 import { GAME_META, EVENT_TYPE_META } from '../../types/events'
+import { daysUntil, formatDaysLeft, getToday } from '../../lib/date-utils'
+import { EndingSoonBadge } from '../common/EndingSoonBadge'
 
 // 桌面：320px 内联侧栏；手机：底部抽屉（背板在 App 里）
 const PANEL_CLASS =
@@ -13,12 +15,25 @@ interface EventDetailProps {
   events: GameEvent[]
   date: string
   highlightedEventId?: string | null
+  /** 即将结束的活动 id：排在最前并显示感叹号徽标 */
+  endingSoonEventIds?: Set<string>
+  /** 今天（YYYY-MM-DD），用于计算剩余天数 */
+  today?: string
   isCompleted?: (eventId: string) => boolean
   onToggleComplete?: (eventId: string) => void
   onClose: () => void
 }
 
-export function EventDetail({ events, date, highlightedEventId, isCompleted, onToggleComplete, onClose }: EventDetailProps) {
+export function EventDetail({
+  events,
+  date,
+  highlightedEventId,
+  endingSoonEventIds,
+  today = getToday(),
+  isCompleted,
+  onToggleComplete,
+  onClose,
+}: EventDetailProps) {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
@@ -26,6 +41,13 @@ export function EventDetail({ events, date, highlightedEventId, isCompleted, onT
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
   }, [onClose])
+
+  // 即将结束的排前面；Array.prototype.sort 是稳定排序，其余保持原顺序
+  const orderedEvents = [...events].sort((a, b) => {
+    const aSoon = endingSoonEventIds?.has(a.id) ? 1 : 0
+    const bSoon = endingSoonEventIds?.has(b.id) ? 1 : 0
+    return bSoon - aSoon
+  })
 
   if (events.length === 0) {
     return (
@@ -75,9 +97,13 @@ export function EventDetail({ events, date, highlightedEventId, isCompleted, onT
       </div>
 
       <ul className="space-y-3">
-        {events.map((event) => {
+        {orderedEvents.map((event) => {
           const gameMeta = GAME_META[event.game]
           const typeMeta = EVENT_TYPE_META[event.type as EventTypeId] ?? { icon: '📌', label: event.type }
+          const remaining = daysUntil(event.end_date, today)
+          const endingSoon =
+            (endingSoonEventIds?.has(event.id) ?? false) && remaining >= 0
+          const remainingLabel = formatDaysLeft(remaining)
 
           return (
             <li
@@ -118,13 +144,31 @@ export function EventDetail({ events, date, highlightedEventId, isCompleted, onT
               </div>
 
               {/* 活动标题 */}
-              <h4 className="font-medium mb-1" style={{ color: 'var(--text-primary)' }}>
-                {event.title}
+              <h4
+                className="flex items-start gap-1.5 font-medium mb-1"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                {endingSoon && (
+                  <span className="mt-0.5">
+                    <EndingSoonBadge />
+                  </span>
+                )}
+                <span className="min-w-0">{event.title}</span>
+                {endingSoon && <span className="sr-only">（{remainingLabel}）</span>}
               </h4>
 
-              {/* 时间范围 */}
+              {/* 时间范围 + 剩余天数（所有活动都显示） */}
               <p className="text-xs mb-2" style={{ color: 'var(--text-secondary)' }}>
                 {event.start_date} ~ {event.end_date}
+                <span
+                  className="ml-1.5"
+                  style={{
+                    color: endingSoon ? '#D97706' : 'var(--text-muted)',
+                    fontWeight: endingSoon ? 600 : 400,
+                  }}
+                >
+                  · {remainingLabel}
+                </span>
               </p>
 
               {/* 描述 */}

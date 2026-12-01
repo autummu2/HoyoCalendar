@@ -5,6 +5,7 @@ type ViewMode = 'month' | 'week' | 'day'
 interface HeaderProps {
   theme: 'light' | 'dark'
   onToggleTheme: () => void
+  onOpenSettings: () => void
   viewMode: ViewMode
   onChangeView: (mode: ViewMode) => void
   navLabel: string
@@ -22,6 +23,7 @@ const VIEW_OPTIONS: { mode: ViewMode; label: string }[] = [
 export function Header({
   theme,
   onToggleTheme,
+  onOpenSettings,
   viewMode,
   onChangeView,
   navLabel,
@@ -92,14 +94,23 @@ export function Header({
         </button>
       </div>
 
-      {/* Right: Theme Toggle */}
-      <button
-        onClick={onToggleTheme}
-        className="shrink-0 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-lg max-md:flex max-md:min-h-11 max-md:min-w-11 max-md:items-center max-md:justify-center"
-        aria-label="切换主题"
-      >
-        {theme === 'light' ? '🌙' : '☀️'}
-      </button>
+      {/* Right: Settings & Theme Toggle */}
+      <div className="flex shrink-0 items-center gap-1">
+        <button
+          onClick={onOpenSettings}
+          className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-lg max-md:flex max-md:min-h-11 max-md:min-w-11 max-md:items-center max-md:justify-center"
+          aria-label="设置"
+        >
+          ⚙️
+        </button>
+        <button
+          onClick={onToggleTheme}
+          className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-lg max-md:flex max-md:min-h-11 max-md:min-w-11 max-md:items-center max-md:justify-center"
+          aria-label="切换主题"
+        >
+          {theme === 'light' ? '🌙' : '☀️'}
+        </button>
+      </div>
     </header>
   )
 }

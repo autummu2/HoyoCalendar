@@ -4,6 +4,8 @@ import {
   formatDate,
   parseDate,
   isDateInRange,
+  isEndingSoon,
+  formatDaysLeft,
   getToday,
   buildCalendarGrid,
 } from './date-utils'
@@ -92,5 +94,46 @@ describe('buildCalendarGrid', () => {
     const flat = grid.flat()
     const augCells = flat.filter((c) => c.isCurrentMonth)
     expect(augCells).toHaveLength(31) // August has 31 days
+  })
+})
+
+describe('isEndingSoon', () => {
+  const today = '2026-12-01'
+
+  it('days=0 视为关闭', () => {
+    expect(isEndingSoon('2026-12-01', today, 0)).toBe(false)
+  })
+
+  it('N=1 只命中今天结束', () => {
+    expect(isEndingSoon('2026-12-01', today, 1)).toBe(true)
+    expect(isEndingSoon('2026-12-02', today, 1)).toBe(false)
+  })
+
+  it('N=3 含今天与其后两天，不含第三天', () => {
+    expect(isEndingSoon('2026-12-01', today, 3)).toBe(true)
+    expect(isEndingSoon('2026-12-02', today, 3)).toBe(true)
+    expect(isEndingSoon('2026-12-03', today, 3)).toBe(true)
+    expect(isEndingSoon('2026-12-04', today, 3)).toBe(false)
+  })
+
+  it('已经结束的活动不算', () => {
+    expect(isEndingSoon('2026-11-30', today, 7)).toBe(false)
+  })
+
+  it('跨月正确计算', () => {
+    expect(isEndingSoon('2027-01-02', '2026-12-30', 4)).toBe(true)
+    expect(isEndingSoon('2027-01-03', '2026-12-30', 4)).toBe(false)
+  })
+})
+
+describe('formatDaysLeft', () => {
+  it('正数显示还剩 N 天', () => {
+    expect(formatDaysLeft(3)).toBe('还剩 3 天')
+  })
+  it('0 显示今天结束', () => {
+    expect(formatDaysLeft(0)).toBe('今天结束')
+  })
+  it('负数显示已结束', () => {
+    expect(formatDaysLeft(-2)).toBe('已结束')
   })
 })

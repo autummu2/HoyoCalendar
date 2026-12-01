@@ -4,7 +4,7 @@ import { useEvents } from './hooks/useEvents'
 import { useCompletedEvents } from './hooks/useCompletedEvents'
 import { usePersistedState } from './hooks/usePersistedState'
 import { GAME_META } from './types/events'
-import { buildCalendarGrid, getToday, parseDate, formatDate, isDateInRange } from './lib/date-utils'
+import { buildCalendarGrid, getToday, parseDate, formatDate, isDateInRange, isEndingSoon } from './lib/date-utils'
 import { MONTH_LABELS } from './lib/constants'
 import { Header, formatWeekLabel, formatDayLabel } from './components/layout/Header'
 import { CalendarGrid } from './components/calendar/CalendarGrid'
@@ -13,6 +13,7 @@ import { EventDetail } from './components/event/EventDetail'
 import { GameFilter } from './components/filter/GameFilter'
 import { TypeFilter } from './components/filter/TypeFilter'
 import { CompletionFilter } from './components/filter/CompletionFilter'
+import { SettingsPanel } from './components/settings/SettingsPanel'
 
 type ViewMode = 'month' | 'week' | 'day'
 
@@ -48,6 +49,10 @@ export default function App() {
   const [gameFilter, setGameFilter] = usePersistedState<Record<string, 'include' | 'exclude'>>('hoyo-calendar-game-filter', {})
   const [typeFilter, setTypeFilter] = usePersistedState<Record<string, 'include' | 'exclude'>>('hoyo-calendar-type-filter', {})
   const [completionFilter, setCompletionFilter] = usePersistedState<('incomplete' | 'complete')[]>('hoyo-calendar-completion-filter', [])
+  // 即将结束标注：0=关闭，1~7=未来 N 个自然日内结束（含今天）
+  const [endingSoonSetting, setEndingSoonSetting] = usePersistedState<number>('hoyo-calendar-ending-soon-days', 0)
+  const endingSoonDays = Math.min(7, Math.max(0, Math.floor(endingSoonSetting)))
+  const [settingsOpen, setSettingsOpen] = useState(false)
   // 手机端筛选栏默认收起，避免占掉半个屏幕；桌面端始终展开（由 md: 样式还原）
   const [filtersOpen, setFiltersOpen] = useState(false)
   const activeFilterCount =
@@ -103,6 +108,16 @@ export default function App() {
       return true
     })
   }, [events, gameFilter, typeFilter, completionFilter, isCompleted])
+
+  // ===== 即将结束的活动 id（只影响月/周视图的色条右端） =====
+  const endingSoonEventIds = useMemo(() => {
+    if (endingSoonDays <= 0) return new Set<string>()
+    return new Set(
+      events
+        .filter((e) => isEndingSoon(e.end_date, today, endingSoonDays))
+        .map((e) => e.id),
+    )
+  }, [events, today, endingSoonDays])
 
   // ===== 日历网格 =====
   const fullGrid = buildCalendarGrid(currentYear, currentMonth)
@@ -236,6 +251,7 @@ export default function App() {
       <Header
         theme={theme}
         onToggleTheme={toggleTheme}
+        onOpenSettings={() => setSettingsOpen(true)}
         viewMode={viewMode}
         onChangeView={handleChangeView}
         navLabel={navLabel}
@@ -294,6 +310,8 @@ export default function App() {
               weeks={displayWeeks}
               events={filteredEvents}
               selectedDate={selectedDate}
+              endingSoonEventIds={endingSoonEventIds}
+              today={today}
               onSelectDate={handleSelectDate}
               onSelectEvent={handleSelectEvent}
             />
@@ -312,6 +330,8 @@ export default function App() {
               events={selectedEvents}
               date={selectedDate}
               highlightedEventId={highlightedEventId}
+              endingSoonEventIds={endingSoonEventIds}
+              today={today}
               isCompleted={isCompleted}
               onToggleComplete={toggleComplete}
               onClose={handleCloseDetail}
@@ -319,6 +339,14 @@ export default function App() {
           </>
         )}
       </div>
+
+      {settingsOpen && (
+        <SettingsPanel
+          endingSoonDays={endingSoonDays}
+          onChangeEndingSoonDays={setEndingSoonSetting}
+          onClose={() => setSettingsOpen(false)}
+        />
+      )}
     </div>
   )
 }

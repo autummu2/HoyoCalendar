@@ -1,8 +1,10 @@
 import { useMemo } from 'react'
 import type { CalendarDay } from '../../lib/date-utils'
+import { daysUntil, formatDaysLeft, getToday } from '../../lib/date-utils'
 import type { GameEvent } from '../../types/events'
 import { WEEKDAY_LABELS } from '../../lib/constants'
 import { computeEventSegments } from '../../lib/event-layout'
+import { EndingSoonBadge } from '../common/EndingSoonBadge'
 
 // 色条与日期行的几何放在 CSS 变量里（--cal-*，见 index.css）：
 // 桌面值等于原来的常量，手机端由媒体查询放大，便于点按。
@@ -11,6 +13,10 @@ interface CalendarGridProps {
   weeks: CalendarDay[][]
   events: GameEvent[]
   selectedDate: string | null
+  /** 即将结束的活动 id：色条末端显示剩余天数（设置里的「N 天内结束」） */
+  endingSoonEventIds?: Set<string>
+  /** 今天（YYYY-MM-DD），用于计算剩余天数 */
+  today?: string
   onSelectDate: (date: string) => void
   onSelectEvent?: (date: string, eventId: string) => void
 }
@@ -23,10 +29,22 @@ interface CalendarGridProps {
  *   Layer 2 (z-10): 活动色条，日期行下方，容器 pointer-events-none
  *   Layer 3 (z-20): 日期数字，顶部固定高度，pointer-events-none
  */
-export function CalendarGrid({ weeks, events, selectedDate, onSelectDate, onSelectEvent }: CalendarGridProps) {
+export function CalendarGrid({
+  weeks,
+  events,
+  selectedDate,
+  endingSoonEventIds,
+  today = getToday(),
+  onSelectDate,
+  onSelectEvent,
+}: CalendarGridProps) {
   const weekSegments = useMemo(
     () => computeEventSegments(weeks, events),
     [weeks, events],
+  )
+  const endDateById = useMemo(
+    () => new Map(events.map((e) => [e.id, e.end_date])),
+    [events],
   )
 
   return (
@@ -105,6 +123,13 @@ export function CalendarGrid({ weeks, events, selectedDate, onSelectDate, onSele
                   {segs.map((seg) => {
                     const leftPct = (seg.startCol / 7) * 100
                     const widthPct = ((seg.endCol - seg.startCol + 1) / 7) * 100
+                    const endDate = endDateById.get(seg.eventId)
+                    const remaining = endDate ? daysUntil(endDate, today) : null
+                    const endingSoon =
+                      (endingSoonEventIds?.has(seg.eventId) ?? false) &&
+                      remaining !== null && remaining >= 0
+                    const showBadge = endingSoon && seg.isEnd
+                    const endingLabel = remaining !== null ? formatDaysLeft(remaining) : ''
                     const borderRadius = [
                       seg.isStart ? '6px' : '2px',
                       seg.isEnd ? '6px' : '2px',
@@ -133,8 +158,8 @@ export function CalendarGrid({ weeks, events, selectedDate, onSelectDate, onSele
                                 border: '1px solid rgba(0,0,0,0.08)',
                               }),
                         }}
-                        title={seg.title}
-                        aria-label={seg.title}
+                        title={endingSoon ? `${seg.title}（${endingLabel}）` : seg.title}
+                        aria-label={endingSoon ? `${seg.title}（${endingLabel}）` : seg.title}
                         onClick={() => onSelectEvent?.(week[seg.startCol].date, seg.eventId)}
                       >
                         {seg.bgImage && (
@@ -144,11 +169,16 @@ export function CalendarGrid({ weeks, events, selectedDate, onSelectDate, onSele
                           />
                         )}
                         <span
-                          className="relative z-10 text-[11px] truncate font-medium leading-none"
+                          className={`relative z-10 text-[11px] truncate font-medium leading-none ${
+                            showBadge ? 'pr-5' : ''
+                          }`}
                           style={{ color: seg.bgImage ? '#fff' : '#1E293B' }}
                         >
                           {seg.title}
                         </span>
+                        {showBadge && (
+                          <EndingSoonBadge className="absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        )}
                       </button>
                     )
                   })}
