@@ -10,6 +10,7 @@
 
 from __future__ import annotations
 
+import datetime
 import json
 import sys
 from pathlib import Path
@@ -649,13 +650,29 @@ def test_matches_existing():
                 check(f"日期一致 {c['title']} {f}", dup.get(f), c[f])
 
 
+def test_infer_livestreams():
+    updates = [{"title": "《崩坏：星穹铁道》4.8 版本停服更新", "type": "版本更新",
+                "start_date": "2026-12-23", "end_date": "2026-12-23"}]
+    got = pipeline._infer_livestreams(updates, [], today=datetime.date(2026, 12, 1))
+    check("推理前瞻（提前 12 天）",
+          [(e["title"], e["start_date"], e["tags"]) for e in got],
+          [("《崩坏：星穹铁道》4.8 版本前瞻特别节目", "2026-12-11",
+            [rules.TAG_INFER, keys.TAG_PENDING_VERSION])])
+    check("已有 B站前瞻的版本不推理",
+          pipeline._infer_livestreams(
+              updates, [{"version": "4.8"}], today=datetime.date(2026, 12, 1)), [])
+    check("前瞻日期已过不推理",
+          pipeline._infer_livestreams(
+              updates, [], today=datetime.date(2026, 12, 12)), [])
+
+
 def main():
     for fn in (test_version_notes, test_version_table, test_notes_activities, test_notes_candidates,
                test_pending_correction, test_body_cache_and_audit,
                test_activity_audit_waiting, test_permanent_drop, test_banners,
                test_activity_bodies,
                test_update_preview, test_bilibili, test_official_livestream,
-               test_classification, test_matches_existing):
+               test_infer_livestreams, test_classification, test_matches_existing):
         fn()
 
     if _FAILS:

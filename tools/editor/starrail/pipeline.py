@@ -248,6 +248,33 @@ def _build_livestreams(lives) -> list[dict]:
             for l in lives]
 
 
+def _infer_livestreams(version_events, lives, today=None) -> list[dict]:
+    """没有 B站前瞻时，按「版本更新前 12 天」推一条占位前瞻。
+
+    只推还没到日期的版本；版本号/日期都是预测，标 `自动推理` + `待确认版本`，
+    B站真正的预告到了由 calibrate 补版本名、改日期并摘掉待确认标记。
+    """
+    today = today or datetime.date.today()
+    known = {l.get("version") for l in lives if l.get("version")}
+    out = []
+    for e in version_events:
+        ver = keys.version_of(e.get("title", ""))
+        if not ver or ver in known or not e.get("start_date"):
+            continue
+        live = datetime.date.fromisoformat(e["start_date"]) - datetime.timedelta(
+            days=rules.LIVESTREAM_LEAD_DAYS)
+        if live < today:
+            continue
+        out.append({
+            "title": rules.LIVESTREAM_INFER_TITLE.format(ver=ver),
+            "type": "前瞻直播",
+            "start_date": live.isoformat(), "end_date": live.isoformat(),
+            "color": rules.COLORS["前瞻直播"],
+            "tags": [rules.TAG_INFER, keys.TAG_PENDING_VERSION],
+        })
+    return out
+
+
 def _official_livestreams() -> list[dict]:
     """米游社官方账号主页的前瞻预告（转发抽奖帖）→ [{version, name, date, source}]。
 
@@ -520,6 +547,7 @@ def run():
     all_events = (
         version_events
         + _build_livestreams(lives)
+        + _infer_livestreams(version_events, lives)
         + _build_endgame_events(notes, versions)
         + acts
         + _build_banners(posts)

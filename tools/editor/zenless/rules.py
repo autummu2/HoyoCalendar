@@ -85,6 +85,10 @@ VERSION_UPDATE_TITLE = f"《{GAME_TITLE}》{{ver}} 版本「{{name}}」停服更
 # 「待确认版本」标记。与星铁同一格式，两侧都有这一步，别写成两种写法。
 VERSION_PLACEHOLDER_TITLE = f"《{GAME_TITLE}》{{ver}} 版本停服更新"
 LIVESTREAM_TITLE = f"《{GAME_TITLE}》{{ver}} 版本「{{name}}」前瞻特别节目"
+# 推理前瞻：还没有版本名，标题只带版本号；B站真正的预告到了由 calibrate 补名并摘标记
+LIVESTREAM_INFER_TITLE = f"《{GAME_TITLE}》{{ver}} 版本前瞻特别节目"
+LIVESTREAM_LEAD_DAYS = 12  # 前瞻约在版本更新前 12 天（近似，B站确认后校准）
+TAG_INFER = "自动推理"
 # 丽都城募的期名每版本都一样，必须带版本号才能与上一期区分（否则去重键会撞）
 BATTLE_PASS_TITLE = "{ver}版本「丽都城募」"
 # 卡池标题沿用数据文件既有的手工格式：调频活动-<限定S级代理人，按正文出现顺序>

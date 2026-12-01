@@ -625,13 +625,29 @@ def test_likely_recorded():
           False)
 
 
+def test_infer_livestreams():
+    updates = [{"title": "《绝区零》3.5 版本停服更新", "type": "版本更新",
+                "start_date": "2027-01-14", "end_date": "2027-01-14"}]
+    got = pipeline._infer_livestreams(updates, [], today=datetime.date(2026, 12, 1))
+    check("推理前瞻（提前 12 天）",
+          [(e["title"], e["start_date"], e["tags"]) for e in got],
+          [("《绝区零》3.5 版本前瞻特别节目", "2027-01-02",
+            [rules.TAG_INFER, keys.TAG_PENDING_VERSION])])
+    check("已有 B站前瞻的版本不推理",
+          pipeline._infer_livestreams(
+              updates, [{"version": "3.5"}], today=datetime.date(2026, 12, 1)), [])
+    check("前瞻日期已过不推理",
+          pipeline._infer_livestreams(
+              updates, [], today=datetime.date(2027, 1, 3)), [])
+
+
 def main():
     for fn in (test_version_notes, test_banners, test_activities, test_battle_passes,
                test_classification, test_endgame_grid, test_bilibili,
-               test_version_events, test_matches_existing, test_version_activities,
-               test_notes_activities_match_data, test_pending_correction,
-               test_pending_forces_body_fetch, test_activity_identity,
-               test_likely_recorded):
+               test_version_events, test_infer_livestreams, test_matches_existing,
+               test_version_activities, test_notes_activities_match_data,
+               test_pending_correction, test_pending_forces_body_fetch,
+               test_activity_identity, test_likely_recorded):
         fn()
 
     if _FAILS:

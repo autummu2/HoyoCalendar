@@ -91,6 +91,10 @@ VERSION_UPDATE_TITLE = f"《{GAME_TITLE}》{{ver}} 版本「{{name}}」停服更
 # 而 B站前瞻还没开）。等更新预告/B站上线动态来了由 calibrate 补全。
 VERSION_PLACEHOLDER_TITLE = f"《{GAME_TITLE}》{{ver}} 版本停服更新"
 LIVESTREAM_TITLE = f"《{GAME_TITLE}》{{ver}} 版本「{{name}}」前瞻特别节目"
+# 推理前瞻：还没有版本名，标题只带版本号；B站真正的预告到了由 calibrate 补名并摘标记
+LIVESTREAM_INFER_TITLE = f"《{GAME_TITLE}》{{ver}} 版本前瞻特别节目"
+LIVESTREAM_LEAD_DAYS = 12  # 前瞻约在版本更新前 12 天（近似，B站确认后校准）
+TAG_INFER = "自动推理"
 # 无名勋礼的期名固定不变，必须带版本号才能与上一期区分（否则去重键会撞，只落一期）
 BATTLE_PASS_TITLE = "{ver}版本「无名勋礼」"
 
