@@ -508,3 +508,13 @@
   end_date: '2026-12-22'
   color: '#d2c5e6'
   source_url: https://www.miyoushe.com/sr/article/79878794
+- id: hsr-前瞻-2026-12-崩坏星穹铁道48
+  game: honkai-star-rail
+  title: 《崩坏：星穹铁道》4.8 版本前瞻特别节目
+  type: 前瞻直播
+  start_date: '2026-12-11'
+  end_date: '2026-12-11'
+  color: '#a9ceed'
+  tags:
+  - 自动推理
+  - 待确认版本
