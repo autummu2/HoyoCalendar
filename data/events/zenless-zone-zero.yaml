@@ -616,6 +616,7 @@
   end_date: '2026-12-17'
   color: '#f5a3a3'
   source_url: https://www.miyoushe.com/zzz/article/79904838
+  calibrated: 总纲期数 + 高难期次网格
 - id: zzz-高难-2026-12-危局强袭战121
   game: zenless-zone-zero
   title: 危局强袭战1218
@@ -624,6 +625,7 @@
   end_date: '2026-12-31'
   color: '#f5a3a3'
   source_url: https://www.miyoushe.com/zzz/article/79904838
+  calibrated: 总纲期数 + 高难期次网格
 - id: zzz-高难-2027-01-危局强袭战010
   game: zenless-zone-zero
   title: 危局强袭战0101
@@ -632,6 +634,7 @@
   end_date: '2027-01-14'
   color: '#f5a3a3'
   source_url: https://www.miyoushe.com/zzz/article/79904838
+  calibrated: 总纲期数 + 高难期次网格
 - id: zzz-高难-2026-12-式舆防卫战121
   game: zenless-zone-zero
   title: 式舆防卫战1211
@@ -640,6 +643,7 @@
   end_date: '2026-12-24'
   color: '#a0b9f8'
   source_url: https://www.miyoushe.com/zzz/article/79904838
+  calibrated: 总纲期数 + 高难期次网格
 - id: zzz-高难-2026-12-式舆防卫战122
   game: zenless-zone-zero
   title: 式舆防卫战1225
@@ -648,6 +652,7 @@
   end_date: '2027-01-07'
   color: '#a0b9f8'
   source_url: https://www.miyoushe.com/zzz/article/79904838
+  calibrated: 总纲期数 + 高难期次网格
 - id: zzz-高难-2027-01-式舆防卫战010
   game: zenless-zone-zero
   title: 式舆防卫战0108
@@ -656,6 +661,7 @@
   end_date: '2027-01-21'
   color: '#a0b9f8'
   source_url: https://www.miyoushe.com/zzz/article/79904838
+  calibrated: 总纲期数 + 高难期次网格
 - id: zzz-常规-2026-12-潜能预演惊雷飞羽
   game: zenless-zone-zero
   title: 「潜能预演·惊雷飞羽」
