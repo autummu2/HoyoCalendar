@@ -795,3 +795,11 @@
   color: '#7ba6f4'
   tags:
   - 自动推理
+- id: gi-常规-2026-12-地脉移涌
+  game: genshin-impact
+  title: 「地脉移涌」
+  type: 常规活动
+  start_date: '2026-12-07'
+  end_date: '2026-12-13'
+  color: '#c0d0ec'
+  source_url: https://www.miyoushe.com/ys/article/80025851
