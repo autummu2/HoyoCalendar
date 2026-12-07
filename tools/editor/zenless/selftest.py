@@ -582,6 +582,14 @@ def test_activity_identity():
           QUANXIN_32)
     check("同名、日期差 8 天 → 另一条（兜底只认 7 天以内的）",
           keys.find_duplicate({**QUANXIN_32, "start_date": "2026-09-17"}, [QUANXIN_32]), None)
+    # 全/半角标点是同一活动：总纲写「畅所欲言茶话会！」，公告写「畅所欲言茶话会!」
+    check("全角/半角标点视为同一活动",
+          keys.find_duplicate(
+              {"title": "「畅所欲言茶话会!」", "type": "常规活动",
+               "start_date": "2026-12-09"},
+              [{"title": "「畅所欲言茶话会！」", "type": "常规活动",
+                "start_date": "2026-12-09"}],
+              "zenless-zone-zero") is not None, True)
 
 
 def test_likely_recorded():

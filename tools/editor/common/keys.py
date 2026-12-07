@@ -127,6 +127,21 @@ def post_id_of(event: dict) -> str | None:
     return m.group(1) if m else None
 
 
+_PUNCT_NORMALIZE = str.maketrans({
+    "！": "!", "？": "?", "：": ":", "，": ",", "；": ";",
+    "．": ".", "（": "(", "）": ")", "　": " ",
+})
+
+
+def identity_title(title: str) -> str:
+    """身份比较用的标题：全角标点归一成半角（显示仍用原标题）。
+
+    总纲与活动自己的公告会混用全/半角（实测绝区零「畅所欲言茶话会！」在总纲、公告写成
+    「…!」，标题一字之差被当成两条活动）。只归一标点，不动文字与「」。
+    """
+    return (title or "").translate(_PUNCT_NORMALIZE)
+
+
 def event_key(event: dict, game: str | None = None) -> tuple | None:
     """返回条目的去重主键；身份判不出来时返回 None（调用方需容错）。
 
@@ -136,6 +151,7 @@ def event_key(event: dict, game: str | None = None) -> tuple | None:
     """
     etype = event.get("type", "")
     title = event.get("title", "")
+    key_title = identity_title(title)
 
     if etype in VERSION_KEYED_TYPES:
         ver = version_of(title)
@@ -146,15 +162,15 @@ def event_key(event: dict, game: str | None = None) -> tuple | None:
         return (etype, "post", pid) if pid else None
 
     if title.startswith(DATED_KEYED_PREFIXES):
-        return (etype, title, event.get("start_date") or "")
+        return (etype, key_title, event.get("start_date") or "")
 
     if etype == "卡池" and game in DATED_BANNER_GAMES:
-        return (etype, title, event.get("start_date") or "")
+        return (etype, key_title, event.get("start_date") or "")
 
     if etype in ACTIVITY_TYPES:
-        return (title, event.get("start_date") or "")
+        return (key_title, event.get("start_date") or "")
 
-    return (etype, title)
+    return (etype, key_title)
 
 
 def _date(value) -> datetime.date | None:
@@ -211,7 +227,8 @@ def find_duplicate(candidate: dict, existing: list[dict], game: str | None = Non
     pid = post_id_of(candidate)
     for e in existing:
         # 版本类按类型认，活动类按标题认——这两类的主键里分别含版本号 / 标题
-        same = e.get("type") == etype if by_version else e.get("title") == candidate.get("title")
+        same = e.get("type") == etype if by_version else \
+            identity_title(e.get("title")) == identity_title(candidate.get("title"))
         if not same:
             continue
         # 同源帖 + 同名（循环上面已比过标题/类型）⇒ 同一事件，**四端共用**（2026-10-06
@@ -248,7 +265,7 @@ def likely_recorded(candidate: dict, existing: list[dict]) -> bool:
         return False
     for e in existing:
         if e.get("type") not in ANNOUNCEMENT_ACTIVITY_TYPES \
-                or e.get("title") != candidate.get("title"):
+                or identity_title(e.get("title")) != identity_title(candidate.get("title")):
             continue
         if e.get(PENDING_FIELD):
             return False        # 待补全：类型/配图还等这一轮的正文（见 PENDING_FIELD）

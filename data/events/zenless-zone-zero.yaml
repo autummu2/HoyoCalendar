@@ -710,14 +710,6 @@
   end_date: '2027-01-12'
   color: '#cce0f0'
   pending: 总纲
-- id: zzz-常规-2026-12-畅所欲言茶话会
-  game: zenless-zone-zero
-  title: 「畅所欲言茶话会！」
-  type: 常规活动
-  start_date: '2026-12-09'
-  end_date: '2027-01-03'
-  color: '#cce0f0'
-  pending: 总纲
 - id: zzz-常规-2026-12-先遣赏金区域巡防
   game: zenless-zone-zero
   title: 「先遣赏金-区域巡防」
@@ -774,7 +766,7 @@
   end_date: '2027-01-10'
   color: '#d9c9a8'
   source_url: https://www.miyoushe.com/zzz/article/79887501
-- id: zzz-常规-2026-12-畅所欲言茶话会-2
+- id: zzz-常规-2026-12-畅所欲言茶话会
   game: zenless-zone-zero
   title: 「畅所欲言茶话会!」
   type: 常规活动
