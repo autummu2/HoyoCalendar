@@ -774,3 +774,11 @@
   end_date: '2027-01-10'
   color: '#d9c9a8'
   source_url: https://www.miyoushe.com/zzz/article/79887501
+- id: zzz-常规-2026-12-畅所欲言茶话会-2
+  game: zenless-zone-zero
+  title: 「畅所欲言茶话会!」
+  type: 常规活动
+  start_date: '2026-12-09'
+  end_date: '2027-01-03'
+  color: '#f2dfb9'
+  source_url: https://www.miyoushe.com/zzz/article/80088728

@@ -536,3 +536,24 @@
   tags:
   - 夏彦
   - SSR
+- id: tea-常规-2026-12-爱有所期莫弈篇
+  game: tears-of-themis
+  title: 「爱有所期·莫弈篇」
+  type: 常规活动
+  start_date: '2026-12-08'
+  end_date: '2026-12-14'
+  color: '#cad2e1'
+  source_url: https://www.miyoushe.com/wd/article/80088727
+  tags:
+  - 莫弈
+- id: tea-卡池-2026-12-莫弈权弈
+  game: tears-of-themis
+  title: 莫弈SSR【权弈】
+  type: 卡池
+  start_date: '2026-12-08'
+  end_date: '2026-12-14'
+  color: '#e1d6ca'
+  source_url: https://www.miyoushe.com/wd/article/80088025
+  tags:
+  - 莫弈
+  - SSR
