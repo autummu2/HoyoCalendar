@@ -401,13 +401,12 @@
   source_url: https://www.miyoushe.com/sr/article/79401975
 - id: hsr-版本-2026-12-崩坏星穹铁道48
   game: honkai-star-rail
-  title: 《崩坏：星穹铁道》4.8 版本停服更新
+  title: 《崩坏：星穹铁道》4.8 版本「来自胶卷的旅客」停服更新
   type: 版本更新
   start_date: '2026-12-23'
   end_date: '2026-12-23'
   color: '#ffffff'
-  tags:
-  - 待确认版本
+  calibrated: B站前瞻公告
 - id: hsr-高难-2026-11-异相仲裁隐藏关卡
   game: honkai-star-rail
   title: 异相仲裁·隐藏关卡
@@ -510,11 +509,11 @@
   source_url: https://www.miyoushe.com/sr/article/79878794
 - id: hsr-前瞻-2026-12-崩坏星穹铁道48
   game: honkai-star-rail
-  title: 《崩坏：星穹铁道》4.8 版本前瞻特别节目
+  title: 《崩坏：星穹铁道》4.8 版本「来自胶卷的旅客」前瞻特别节目
   type: 前瞻直播
   start_date: '2026-12-11'
   end_date: '2026-12-11'
   color: '#a9ceed'
   tags:
   - 自动推理
-  - 待确认版本
+  calibrated: B站前瞻公告
