@@ -557,3 +557,28 @@
   tags:
   - 莫弈
   - SSR
+- id: tea-常规-2026-12-恋念集思
+  game: tears-of-themis
+  title: 「恋念集思」
+  type: 常规活动
+  start_date: '2026-12-11'
+  end_date: '2026-12-20'
+  color: '#f2eeb9'
+  source_url: https://www.miyoushe.com/wd/article/80153031
+  tags:
+  - 夏彦
+  - 左然
+  - 莫弈
+  - 陆景和
+  - 联动
+- id: tea-卡池-2026-12-莫弈迷津限时复刻
+  game: tears-of-themis
+  title: 莫弈SSR【迷津】限时复刻
+  type: 卡池
+  start_date: '2026-12-11'
+  end_date: '2026-12-25'
+  color: '#cfd6dc'
+  source_url: https://www.miyoushe.com/wd/article/80152089
+  tags:
+  - 莫弈
+  - SSR
