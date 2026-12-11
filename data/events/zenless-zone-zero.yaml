@@ -716,8 +716,7 @@
   type: 常规活动
   start_date: '2026-12-14'
   end_date: '2026-12-18'
-  color: '#cce0f0'
-  pending: 总纲
+  color: '#f2d2b9'
 - id: zzz-常规-2026-12-心意不可思议
   game: zenless-zone-zero
   title: 「心意不可思议！」
