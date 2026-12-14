@@ -723,8 +723,7 @@
   type: 常规活动
   start_date: '2026-12-16'
   end_date: '2027-01-03'
-  color: '#cce0f0'
-  pending: 总纲
+  color: '#f1e7bb'
 - id: zzz-常规-2026-12-嗯呢从天降
   game: zenless-zone-zero
   title: 「『嗯呢』从天降」

@@ -803,3 +803,53 @@
   end_date: '2026-12-13'
   color: '#c0d0ec'
   source_url: https://www.miyoushe.com/ys/article/80025851
+- id: gi-常规-2026-12-她所眷爱的世界
+  game: genshin-impact
+  title: 「她所眷爱的世界」
+  type: 常规活动
+  start_date: '2026-12-16'
+  end_date: '2027-01-26'
+  color: '#c5d7e6'
+  source_url: https://www.miyoushe.com/ys/article/80247766
+  tags:
+  - 限时剧情奖励
+- id: gi-常规-2026-12-七圣召唤铸境研炼
+  game: genshin-impact
+  title: 「七圣召唤」铸境研炼：奕思巧战
+  type: 常规活动
+  start_date: '2026-12-16'
+  end_date: '2027-01-26'
+  color: '#edd7bf'
+  source_url: https://www.miyoushe.com/ys/article/80247756
+- id: gi-大月-2026-12-留馈纪行
+  game: genshin-impact
+  title: 「留馈纪行」
+  type: 大月卡
+  start_date: '2026-12-16'
+  end_date: '2027-01-24'
+  color: '#dbc9e2'
+  source_url: https://www.miyoushe.com/ys/article/80247760
+- id: gi-卡池-2026-12-极夜初晓时祈愿霜
+  game: genshin-impact
+  title: 「极夜初晓时」祈愿：「霜冕昭苏·安娜丝塔夏(冰)」概率UP
+  type: 卡池
+  start_date: '2026-12-16'
+  end_date: '2027-01-05'
+  color: '#c3e0e8'
+  source_url: https://www.miyoushe.com/ys/article/80247770
+- id: gi-卡池-2026-12-奉星执仪祈愿冬宫
+  game: genshin-impact
+  title: 「奉星执仪」祈愿：「冬宫侍影·达妮卡(雷)」概率UP
+  type: 卡池
+  start_date: '2026-12-16'
+  end_date: '2027-01-05'
+  color: '#cdc8e3'
+  source_url: https://www.miyoushe.com/ys/article/80247769
+- id: gi-卡池-2026-12-神铸赋形祈愿弓银
+  game: genshin-impact
+  title: 「神铸赋形」祈愿：「弓·银昼」「双手剑·春潮」概率UP
+  type: 卡池
+  start_date: '2026-12-16'
+  end_date: '2027-01-05'
+  color: '#f1d3bb'
+  source_url: https://www.miyoushe.com/ys/article/80247768
