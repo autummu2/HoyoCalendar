@@ -582,3 +582,32 @@
   tags:
   - 莫弈
   - SSR
+- id: tea-版本-2026-12-未定事件簿63版
+  game: tears-of-themis
+  title: 《未定事件簿》6.3 版本停服更新
+  type: 版本更新
+  start_date: '2026-12-17'
+  end_date: '2026-12-17'
+  color: '#ffffff'
+  source_url: https://www.miyoushe.com/wd/article/80299481
+- id: tea-常规-2026-12-初动心弦左然篇
+  game: tears-of-themis
+  title: 「初动心弦·左然篇」
+  type: 常规活动
+  start_date: '2026-12-17'
+  end_date: '2026-12-23'
+  color: '#f0bdbb'
+  source_url: https://www.miyoushe.com/wd/article/80299012
+  tags:
+  - 左然
+- id: tea-卡池-2026-12-左然疾驰心野
+  game: tears-of-themis
+  title: 左然SSR【疾驰心野】
+  type: 卡池
+  start_date: '2026-12-17'
+  end_date: '2026-12-23'
+  color: '#f0d3bb'
+  source_url: https://www.miyoushe.com/wd/article/80297646
+  tags:
+  - 左然
+  - SSR

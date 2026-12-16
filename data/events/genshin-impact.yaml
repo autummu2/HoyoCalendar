@@ -837,6 +837,7 @@
   end_date: '2027-01-05'
   color: '#c3e0e8'
   source_url: https://www.miyoushe.com/ys/article/80247770
+  calibrated: B站总览
 - id: gi-卡池-2026-12-奉星执仪祈愿冬宫
   game: genshin-impact
   title: 「奉星执仪」祈愿：「冬宫侍影·达妮卡(雷)」概率UP
@@ -845,6 +846,7 @@
   end_date: '2027-01-05'
   color: '#cdc8e3'
   source_url: https://www.miyoushe.com/ys/article/80247769
+  calibrated: B站总览
 - id: gi-卡池-2026-12-神铸赋形祈愿弓银
   game: genshin-impact
   title: 「神铸赋形」祈愿：「弓·银昼」「双手剑·春潮」概率UP
@@ -853,3 +855,19 @@
   end_date: '2027-01-05'
   color: '#f1d3bb'
   source_url: https://www.miyoushe.com/ys/article/80247768
+- id: gi-常规-2026-12-详寻殊异之理
+  game: genshin-impact
+  title: 「详寻殊异之理」
+  type: 常规活动
+  start_date: '2026-12-18'
+  end_date: '2026-12-27'
+  color: '#dcd6cf'
+  source_url: https://www.miyoushe.com/ys/article/80299010
+- id: gi-常规-2026-12-绮衣珍赏英飒
+  game: genshin-impact
+  title: 「绮衣珍赏·英飒」
+  type: 常规活动
+  start_date: '2026-12-16'
+  end_date: '2027-01-27'
+  color: '#b9d5f2'
+  source_url: https://www.miyoushe.com/ys/article/80277299
