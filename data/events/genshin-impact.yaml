@@ -871,3 +871,12 @@
   end_date: '2027-01-27'
   color: '#b9d5f2'
   source_url: https://www.miyoushe.com/ys/article/80277299
+- id: gi-深境螺旋-深境螺旋0116
+  game: genshin-impact
+  title: 深境螺旋0116
+  type: 高难挑战
+  start_date: '2027-01-16'
+  end_date: '2027-02-15'
+  color: '#8779d2'
+  tags:
+  - 自动推理
