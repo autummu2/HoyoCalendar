@@ -697,11 +697,10 @@
 - id: zzz-常规-2026-12-星途赴约
   game: zenless-zone-zero
   title: 「星途赴约」
-  type: 常规活动
+  type: 登录福利
   start_date: '2026-12-23'
   end_date: '2027-01-11'
-  color: '#cce0f0'
-  pending: 总纲
+  color: '#ecd9c0'
 - id: zzz-常规-2026-12-回归丽都梦现新生
   game: zenless-zone-zero
   title: 「回归丽都 梦现新生」
@@ -727,19 +726,17 @@
 - id: zzz-常规-2026-12-嗯呢从天降
   game: zenless-zone-zero
   title: 「『嗯呢』从天降」
-  type: 常规活动
+  type: 登录福利
   start_date: '2026-12-23'
   end_date: '2027-01-11'
-  color: '#cce0f0'
-  pending: 总纲
+  color: '#c5c8e7'
 - id: zzz-常规-2026-12-满格音浪大作战
   game: zenless-zone-zero
   title: 「满格音浪大作战」
   type: 常规活动
   start_date: '2026-12-23'
   end_date: '2027-01-11'
-  color: '#cce0f0'
-  pending: 总纲
+  color: '#b9f2f2'
 - id: zzz-常规-2027-01-咔嚓热点追踪
   game: zenless-zone-zero
   title: 「咔嚓！热点追踪！」

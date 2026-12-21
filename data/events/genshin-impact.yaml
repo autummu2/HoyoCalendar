@@ -880,3 +880,11 @@
   color: '#8779d2'
   tags:
   - 自动推理
+- id: gi-高难-2026-12-幽境危战
+  game: genshin-impact
+  title: 「幽境危战」
+  type: 高难挑战
+  start_date: '2026-12-23'
+  end_date: '2027-01-25'
+  color: '#d8c4e8'
+  source_url: https://www.miyoushe.com/ys/article/80431257
