@@ -619,3 +619,14 @@
   end_date: '2027-01-27'
   color: '#e6c5d3'
   source_url: https://www.miyoushe.com/wd/article/80430342
+- id: tea-常规-2026-12-逍遥游
+  game: tears-of-themis
+  title: 「逍遥游」
+  type: 常规活动
+  start_date: '2026-12-24'
+  end_date: '2026-12-30'
+  color: '#cddedf'
+  source_url: https://www.miyoushe.com/wd/article/80450185
+  tags:
+  - 陆景和
+  - MR
