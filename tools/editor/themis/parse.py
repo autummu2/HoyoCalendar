@@ -201,6 +201,21 @@ def find_embedded_banners(text: str) -> list[dict]:
     return list(out.values())
 
 
+def merge_tags(*tag_lists) -> list[str]:
+    """合并同一活动多篇帖子的标签：按 男主官方顺序 → 稀有度 → 联动 去重排序。
+
+    未定一个活动常拆成多篇帖子（「逍遥游」四张 MR 卡各一篇，每篇只认得出自己那张的男主）；
+    `_merge` 合成一条后要把各篇标签并起来，否则只留下最先出现那篇的标签。
+    """
+    seen: list[str] = []
+    for tags in tag_lists:
+        for t in tags or []:
+            if t not in seen:
+                seen.append(t)
+    order = [*rules.HEROES, *rules.RARITIES, rules.COLLAB_KEYWORD]
+    return [t for t in order if t in seen] + [t for t in seen if t not in order]
+
+
 def detect_tags(subject: str, text: str) -> list[str]:
     """认标签：男主名 → 稀有度 → 联动（RULES §4.4）。
 

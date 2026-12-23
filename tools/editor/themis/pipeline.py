@@ -164,20 +164,29 @@ def collect(news_posts: list[dict], version_posts: list[dict], body_of,
 
 
 def _merge(events: list[dict]) -> list[dict]:
-    """同一活动的多篇帖子合成一条：**类型取并集，版本大活动优先**（RULES §2.2）。
+    """同一活动的多篇帖子合成一条：**类型取并集，版本大活动优先；标签也取并集**（RULES §2.2）。
 
     「一篇帖子一条」对未定有个副作用：同一活动往往有多篇帖子带**完全相同的时段**，
     而**只有其中几篇**带版本大活动标签。实测「何人生还」3 篇都是 `7/15 11:00-8/2 04:00`，
     带「阿加莎联动活动」标签的是「玩法说明」那篇，而数据文件里引的那篇正文连
     「阿加莎」都没有。落盘时 apply_events 只插第一条，所以「保留哪篇」就等于
     「类型取哪个」—— 不定。这里显式定下来：版本大活动那篇代表整组。
+
+    标签同理：四张 MR 卡各发一篇的「逍遥游」每篇只认得出自己那张的男主，合成一条后
+    要并起来（按 男主官方顺序 → 稀有度 → 联动 排序），不能只留最先出现那篇的。
     """
     out: dict = {}
     for e in events:
         k = keys.event_key(e, GAME)
         prev = out.get(k)
-        if prev is None or (e["type"] == "版本大活动" and prev["type"] != "版本大活动"):
+        if prev is None:
             out[k] = e
+            continue
+        tags = parse.merge_tags(prev.get("tags"), e.get("tags"))
+        if e["type"] == "版本大活动" and prev["type"] != "版本大活动":
+            out[k] = {**e, "tags": tags}
+        else:
+            prev["tags"] = tags
     return list(out.values())
 
 
