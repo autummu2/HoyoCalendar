@@ -549,3 +549,86 @@
   end_date: '2027-01-13'
   color: '#bec4ed'
   source_url: https://www.miyoushe.com/sr/article/80452264
+- id: hsr-版本-2027-02-崩坏星穹铁道49
+  game: honkai-star-rail
+  title: 《崩坏：星穹铁道》4.9 版本停服更新
+  type: 版本更新
+  start_date: '2027-02-01'
+  end_date: '2027-02-01'
+  color: '#ffffff'
+  tags:
+  - 待确认版本
+- id: hsr-前瞻-2027-01-崩坏星穹铁道49
+  game: honkai-star-rail
+  title: 《崩坏：星穹铁道》4.9 版本前瞻特别节目
+  type: 前瞻直播
+  start_date: '2027-01-20'
+  end_date: '2027-01-20'
+  color: '#a9ceed'
+  tags:
+  - 自动推理
+  - 待确认版本
+- id: hsr-高难-2026-12-异相仲裁喜笑与悲
+  game: honkai-star-rail
+  title: 异相仲裁·喜笑与悲泣
+  type: 高难挑战
+  start_date: '2026-12-23'
+  end_date: '2027-01-31'
+  color: '#f7d9a2'
+  source_url: https://www.miyoushe.com/sr/article/80465121
+- id: hsr-高难-2026-12-末日幻影兵锋仙客
+  game: honkai-star-rail
+  title: 末日幻影·兵锋仙客
+  type: 高难挑战
+  start_date: '2026-12-28'
+  end_date: '2027-02-07'
+  color: '#abbfed'
+  source_url: https://www.miyoushe.com/sr/article/80465121
+- id: hsr-高难-2027-01-虚构叙事添笔生境
+  game: honkai-star-rail
+  title: 虚构叙事·添笔生境
+  type: 高难挑战
+  start_date: '2027-01-11'
+  end_date: '2027-02-21'
+  color: '#faea9e'
+  source_url: https://www.miyoushe.com/sr/article/80465121
+- id: hsr-高难-2027-01-混沌回忆往生莲华
+  game: honkai-star-rail
+  title: 混沌回忆·往生莲华
+  type: 高难挑战
+  start_date: '2027-01-25'
+  end_date: '2027-03-07'
+  color: '#cff0a8'
+  source_url: https://www.miyoushe.com/sr/article/80465121
+- id: hsr-常规-2026-12-巡星之礼
+  game: honkai-star-rail
+  title: 「巡星之礼」
+  type: 常规活动
+  start_date: '2026-12-23'
+  end_date: '2027-01-30'
+  color: '#cce0f0'
+  pending: 总纲
+- id: hsr-常规-2027-01-收容从骰开始
+  game: honkai-star-rail
+  title: 「收容，从骰开始」
+  type: 常规活动
+  start_date: '2027-01-13'
+  end_date: '2027-01-31'
+  color: '#cce0f0'
+  pending: 总纲
+- id: hsr-常规-2027-01-整装待发
+  game: honkai-star-rail
+  title: 「整装待发」
+  type: 常规活动
+  start_date: '2027-01-20'
+  end_date: '2027-01-31'
+  color: '#cce0f0'
+  pending: 总纲
+- id: hsr-常规-2026-12-列车贪吃派对测试
+  game: honkai-star-rail
+  title: 「列车贪吃派对（测试版）」
+  type: 常规活动
+  start_date: '2026-12-28'
+  end_date: '2027-01-31'
+  color: '#cce0f0'
+  pending: 总纲
