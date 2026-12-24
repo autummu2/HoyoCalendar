@@ -576,6 +576,7 @@
   end_date: '2027-01-31'
   color: '#f7d9a2'
   source_url: https://www.miyoushe.com/sr/article/80465121
+  calibrated: 米游社版本更新说明
 - id: hsr-高难-2026-12-末日幻影兵锋仙客
   game: honkai-star-rail
   title: 末日幻影·兵锋仙客
@@ -584,6 +585,7 @@
   end_date: '2027-02-07'
   color: '#abbfed'
   source_url: https://www.miyoushe.com/sr/article/80465121
+  calibrated: 米游社版本更新说明
 - id: hsr-高难-2027-01-虚构叙事添笔生境
   game: honkai-star-rail
   title: 虚构叙事·添笔生境
@@ -592,6 +594,7 @@
   end_date: '2027-02-21'
   color: '#faea9e'
   source_url: https://www.miyoushe.com/sr/article/80465121
+  calibrated: 米游社版本更新说明
 - id: hsr-高难-2027-01-混沌回忆往生莲华
   game: honkai-star-rail
   title: 混沌回忆·往生莲华
@@ -600,6 +603,7 @@
   end_date: '2027-03-07'
   color: '#cff0a8'
   source_url: https://www.miyoushe.com/sr/article/80465121
+  calibrated: 米游社版本更新说明
 - id: hsr-常规-2026-12-巡星之礼
   game: honkai-star-rail
   title: 「巡星之礼」
