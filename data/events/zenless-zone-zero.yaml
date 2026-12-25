@@ -591,23 +591,22 @@
   source_url: https://www.miyoushe.com/zzz/article/79862093
 - id: zzz-版本-2027-01-绝区零35版本停
   game: zenless-zone-zero
-  title: 《绝区零》3.5 版本停服更新
+  title: 《绝区零》3.5 版本「在我们的时代里」停服更新
   type: 版本更新
   start_date: '2027-01-13'
   end_date: '2027-01-13'
   color: '#ffffff'
-  tags:
-  - 待确认版本
+  calibrated: B站前瞻公告
 - id: zzz-前瞻-2027-01-绝区零35版本前
   game: zenless-zone-zero
-  title: 《绝区零》3.5 版本前瞻特别节目
+  title: 《绝区零》3.5 版本「在我们的时代里」前瞻特别节目
   type: 前瞻直播
-  start_date: '2027-01-01'
-  end_date: '2027-01-01'
+  start_date: '2026-12-30'
+  end_date: '2026-12-30'
   color: '#cdede6'
   tags:
   - 自动推理
-  - 待确认版本
+  calibrated: B站前瞻公告
 - id: zzz-高难-2026-12-危局强袭战120
   game: zenless-zone-zero
   title: 危局强袭战1204
