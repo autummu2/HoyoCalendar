@@ -888,3 +888,23 @@
   end_date: '2027-01-25'
   color: '#d8c4e8'
   source_url: https://www.miyoushe.com/ys/article/80431257
+- id: gi-版本更新-《原神》7.4 版本停服更新
+  game: genshin-impact
+  title: 《原神》7.4 版本停服更新
+  type: 版本更新
+  start_date: '2027-01-27'
+  end_date: '2027-01-27'
+  color: '#ffffff'
+  tags:
+  - 自动推理
+  - 待确认版本
+- id: gi-前瞻直播-《原神》7.4 版本前瞻特别节目
+  game: genshin-impact
+  title: 《原神》7.4 版本前瞻特别节目
+  type: 前瞻直播
+  start_date: '2027-01-15'
+  end_date: '2027-01-15'
+  color: '#7dc4ea'
+  tags:
+  - 自动推理
+  - 待确认版本
