@@ -679,3 +679,16 @@
   end_date: '2027-01-17'
   color: '#d1d4db'
   source_url: https://www.miyoushe.com/wd/article/80576351
+- id: tea-常规-2026-12-跨年特别短消息
+  game: tears-of-themis
+  title: 「跨年特别短消息」
+  type: 常规活动
+  start_date: '2026-12-31'
+  end_date: '2027-01-03'
+  color: '#e6e1c6'
+  source_url: https://www.miyoushe.com/wd/article/80610253
+  tags:
+  - 夏彦
+  - 左然
+  - 莫弈
+  - 陆景和
