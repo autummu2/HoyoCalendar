@@ -908,3 +908,11 @@
   tags:
   - 自动推理
   - 待确认版本
+- id: gi-常规-2027-01-七圣召唤热斗模式
+  game: genshin-impact
+  title: 「七圣召唤」热斗模式：自行巧局
+  type: 常规活动
+  start_date: '2027-01-02'
+  end_date: '2027-01-17'
+  color: '#eadac1'
+  source_url: https://www.miyoushe.com/ys/article/80627412
