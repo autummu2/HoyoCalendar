@@ -916,3 +916,27 @@
   end_date: '2027-01-17'
   color: '#eadac1'
   source_url: https://www.miyoushe.com/ys/article/80627412
+- id: gi-卡池-2027-01-神铸赋形法器尘光
+  game: genshin-impact
+  title: 神铸赋形：「法器·尘光七谕」「双手剑·狼的武功歌」概率UP
+  type: 卡池
+  start_date: '2027-01-05'
+  end_date: '2027-01-26'
+  color: '#f0d3bc'
+  source_url: https://www.miyoushe.com/ys/article/80630890
+- id: gi-卡池-2027-01-北风的凯旋歌祈愿
+  game: genshin-impact
+  title: 「北风的凯旋歌」祈愿：「北风骑士·法尔伽(风)」概率UP
+  type: 卡池
+  start_date: '2027-01-05'
+  end_date: '2027-01-26'
+  color: '#cce0df'
+  source_url: https://www.miyoushe.com/ys/article/80630889
+- id: gi-卡池-2027-01-炽天的默想曲祈愿
+  game: genshin-impact
+  title: 「炽天的默想曲」祈愿：「喧寂于心·尼可(火)」概率UP
+  type: 卡池
+  start_date: '2027-01-05'
+  end_date: '2027-01-26'
+  color: '#f2c4b9'
+  source_url: https://www.miyoushe.com/ys/article/80630888
