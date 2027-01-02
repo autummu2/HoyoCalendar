@@ -940,3 +940,12 @@
   end_date: '2027-01-26'
   color: '#f2c4b9'
   source_url: https://www.miyoushe.com/ys/article/80630888
+- id: gi-幻想真境剧诗-幻想真境剧诗0201
+  game: genshin-impact
+  title: 幻想真境剧诗0201
+  type: 高难挑战
+  start_date: '2027-02-01'
+  end_date: '2027-02-28'
+  color: '#7ba6f4'
+  tags:
+  - 自动推理
